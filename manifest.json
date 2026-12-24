@@ -1,0 +1,63 @@
+{
+    "sourceUrl":  "https://harukomv.framer.media/",
+    "exportedAt":  "2026-12-24T17:02:13.3759025+07:00",
+    "chunks":  12,
+    "images":  6,
+    "assets":  22,
+    "fonts":  27,
+    "sections":  [
+                     "about",
+                     "works",
+                     "tos",
+                     "haruko",
+                     "rates",
+                     "overlay",
+                     "n0ccwk",
+                     "svg2048672771_192",
+                     "svg1036009974_764"
+                 ],
+    "components":  [
+                       {
+                           "Name":  "Slideshow",
+                           "Chunk":  "eMpQC0pMkWbJPsp2sAPLPlF8tJbORX5j0qFwTIbvFmw.CfUv0Bi5.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/eMpQC0pMkWbJPsp2sAPLPlF8tJbORX5j0qFwTIbvFmw.CfUv0Bi5.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Text",
+                           "Chunk":  "PX9hIOIVM.CXppbAv9.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/PX9hIOIVM.CXppbAv9.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Badge",
+                           "Chunk":  "PX9hIOIVM.CXppbAv9.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/PX9hIOIVM.CXppbAv9.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Arrow Left",
+                           "Chunk":  "go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Navbar",
+                           "Chunk":  "go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Footer Dark",
+                           "Chunk":  "go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "HasPropertyControls":  false
+                       },
+                       {
+                           "Name":  "Home",
+                           "Chunk":  "go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "Url":  "https://framerusercontent.com/sites/3oyolzmmzl5POSkl7O8FIY/go8ARdyLmnpCcXKjCtLIx4N8w2pG7OP3dbqqIRQtdPQ.cKjyVJff.mjs",
+                           "HasPropertyControls":  false
+                       }
+                   ]
+}
