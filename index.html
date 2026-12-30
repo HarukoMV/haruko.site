@@ -7129,8 +7129,146 @@
       return over;
     }
 
+    // =========================================================================
+    // 5B. MOBILE & TABLET GYROSCOPE 3D FACING (iOS 13+ Permission + Android Auto)
+    //     Smoothly drives pointer.x / pointer.y (3D Haruko, 3D gears, 2D ornaments,
+    //     and taskbar chrome Logo 5) when tilting Phone or Tablet in Portrait or
+    //     Landscape, with adaptive posture calibration! Desktop mouse stays 100% pure.
+    // =========================================================================
+    let gyroActive = false;
+    let gyroListenerBound = false;
+    let gyroPermissionRequested = false;
+    let gyroLastEventAt = 0;
+    let gyroBaseX = null;
+    let gyroBaseY = null;
+    let gyroSmoothX = 0;
+    let gyroSmoothY = 0;
+
+    function isGyroDeviceEligible() {
+      if (typeof window.DeviceOrientationEvent === 'undefined') return false;
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const touchCapable = (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+      return coarse || (touchCapable && getViewportMode() !== 'desktop');
+    }
+
+    function getScreenOrientationDeg() {
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+        return window.screen.orientation.angle;
+      }
+      if (typeof window.orientation === 'number') {
+        return window.orientation;
+      }
+      return window.innerWidth > window.innerHeight ? 90 : 0;
+    }
+
+    function resetGyroCalibration() {
+      gyroBaseX = null;
+      gyroBaseY = null;
+    }
+
+    function onDeviceOrientation(e) {
+      if (e.gamma === null || e.gamma === undefined || e.beta === null || e.beta === undefined) return;
+      if (!isGyroDeviceEligible()) return;
+
+      const angle = ((getScreenOrientationDeg() % 360) + 360) % 360;
+      let rawX = e.gamma;
+      let rawY = e.beta;
+
+      // Remap physical phone/tablet axes cleanly for Portrait & Landscape orientations
+      if (angle === 90) {
+        rawX = e.beta;
+        rawY = -e.gamma;
+      } else if (angle === 270) {
+        rawX = -e.beta;
+        rawY = e.gamma;
+      } else if (angle === 180) {
+        rawX = -e.gamma;
+        rawY = -e.beta;
+      }
+
+      if (gyroBaseX === null || gyroBaseY === null) {
+        gyroBaseX = rawX;
+        gyroBaseY = rawY;
+      }
+
+      let dx = rawX - gyroBaseX;
+      let dy = rawY - gyroBaseY;
+      // Guard against ±180° wraparound jumps
+      if (dx > 180) dx -= 360;
+      if (dx < -180) dx += 360;
+      if (dy > 180) dy -= 360;
+      if (dy < -180) dy += 360;
+
+      // Gentle adaptive posture baseline so lying down vs sitting up stays centered naturally
+      gyroBaseX += dx * 0.008;
+      gyroBaseY += dy * 0.008;
+
+      // Comfortable natural wrist tilt (±24° horizontal, ±20° vertical) -> full silky 3D depth
+      const normX = Math.tanh((dx / 24) * 1.15);
+      const normY = Math.tanh((dy / 20) * 1.15);
+
+      gyroSmoothX += (normX - gyroSmoothX) * 0.28;
+      gyroSmoothY += (normY - gyroSmoothY) * 0.28;
+
+      gyroActive = true;
+      gyroLastEventAt = performance.now();
+      if (activeInteractionCount === 0) {
+        pointer.x = Math.max(-1, Math.min(1, gyroSmoothX));
+        pointer.y = Math.max(-1, Math.min(1, gyroSmoothY));
+      }
+    }
+
+    function bindGyroscopeListener() {
+      if (gyroListenerBound) return;
+      gyroListenerBound = true;
+      window.addEventListener('deviceorientation', onDeviceOrientation, true);
+      window.addEventListener('orientationchange', resetGyroCalibration, { passive: true });
+      if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+        window.screen.orientation.addEventListener('change', resetGyroCalibration);
+      }
+    }
+
+    function requestGyroscopeFromUserGesture() {
+      if (!isGyroDeviceEligible() || gyroListenerBound) return;
+      const DOE = window.DeviceOrientationEvent;
+      if (DOE && typeof DOE.requestPermission === 'function') {
+        if (gyroPermissionRequested) return;
+        gyroPermissionRequested = true;
+        try {
+          DOE.requestPermission()
+            .then((perm) => {
+              if (perm === 'granted') {
+                resetGyroCalibration();
+                bindGyroscopeListener();
+              } else if (perm !== 'denied') {
+                gyroPermissionRequested = false;
+              }
+            })
+            .catch(() => {
+              gyroPermissionRequested = false;
+            });
+        } catch (_) {
+          gyroPermissionRequested = false;
+        }
+      } else {
+        bindGyroscopeListener();
+      }
+    }
+
+    // Android & non-gated tablets: start gyroscope automatically immediately on load!
+    if (isGyroDeviceEligible() && !(window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function')) {
+      bindGyroscopeListener();
+    }
+
+    // iOS 13+ / iPadOS: request motion permission cleanly on the user's first tap (e.g. tapping Haruko!)
+    window.addEventListener('click', requestGyroscopeFromUserGesture, { capture: true, passive: true });
+
     window.addEventListener('pointermove', (e) => {
       if (activeInteractionCount > 0) return;
+      // On touch devices with active gyroscope, let gyro drive 3D tilt without touch-scroll fighting it
+      if (e.pointerType === 'touch' && gyroActive && (performance.now() - gyroLastEventAt) < 2500) {
+        return;
+      }
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
       if (e.target === canvas) {
@@ -7142,13 +7280,16 @@
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
-      pointer.x = 0;
-      pointer.y = 0;
+      if (!gyroActive) {
+        pointer.x = 0;
+        pointer.y = 0;
+      }
       isHoveringLogo = false;
       canvas.classList.remove('is-hovering-logo');
     });
 
     canvas.addEventListener('click', (e) => {
+      requestGyroscopeFromUserGesture();
       if (checkLogoHover(e.clientX, e.clientY)) {
         triggerLogoClickAnimation();
         setDesktopRevealed(!desktopRevealed);
@@ -10537,10 +10678,11 @@
       const targetLogoY = desktopRevealed ? liftedOffsetY : 0;
       currentLogoY += (targetLogoY - currentLogoY) * (1 - Math.exp(-5.8 * dt));
 
-      // 1. Continuous idle studio chrome light sweep
+      // 1. Continuous idle studio chrome light sweep (+ live wrist-tilt metallic glint on mobile gyro!)
+      const gyroLive = gyroActive && (performance.now() - gyroLastEventAt) < 3500;
       envPhase = (envPhase + dt * ENV_LOOP_SPEED * envSpeedBoost) % (Math.PI * 2);
-      scene.environmentRotation.y = envPhase;
-      scene.environmentRotation.x = 0.10 + Math.sin(envPhase) * 0.18;
+      scene.environmentRotation.y = envPhase + (gyroLive ? currentRot.y * 1.15 : 0);
+      scene.environmentRotation.x = 0.10 + Math.sin(envPhase) * 0.18 + (gyroLive ? currentRot.x * 1.15 : 0);
       scene.environmentRotation.z = -0.14 + Math.cos(envPhase) * 0.14;
       const liveEnvIntensity = BASE_ENV_INTENSITY + envFlash;
       if (chromeMaterial._isDirectChromeFallback) {
@@ -10549,9 +10691,11 @@
         chromeMaterial.envMapIntensity = liveEnvIntensity;
       }
 
-      // 2. Smooth damped pointer tracking (front "Haruko" always remains legible)
-      const targetY = pointer.x * MAX_YAW;
-      const targetX = pointer.y * MAX_PITCH;
+      // 2. Smooth damped pointer / gyroscope tracking (front "Haruko" always remains legible)
+      const gyroBoostY = gyroLive ? 1.25 : 1.0;
+      const gyroBoostX = gyroLive ? 1.35 : 1.0;
+      const targetY = pointer.x * MAX_YAW * gyroBoostY;
+      const targetX = pointer.y * MAX_PITCH * gyroBoostX;
       const targetZ = -pointer.x * pointer.y * MAX_ROLL;
 
       const damp = 1 - Math.exp(-6.5 * dt);
