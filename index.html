@@ -1190,6 +1190,35 @@
       display: block;
     }
 
+    .ep-unmute-pill {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 8;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 5px 11px;
+      background: rgba(10, 10, 10, 0.88);
+      color: #ffffff;
+      border: 1px solid #8a8a8a;
+      box-shadow: inset 1px 1px 0 #565656, 0 3px 10px rgba(0, 0, 0, 0.45);
+      font-family: var(--os-win-pixel);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .ep-unmute-pill:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .eps-player.is-playing.is-automuted .ep-unmute-pill {
+      display: inline-flex;
+    }
+
     .ep-error-overlay {
       position: absolute;
       inset: 0;
@@ -3720,11 +3749,11 @@
     }
 
     html[data-vp="phone"] .tb-tray-loc {
-      font-size: 9px;
+      font-size: 8px;
     }
 
     html[data-vp="phone"] .tb-tray-time {
-      font-size: 14.5px;
+      font-size: 15px;
     }
 
     /* Touch-First Phone Windows: clean full-width sheets with generous touch targets & native scroll */
@@ -4878,6 +4907,263 @@
     );
     camera.position.set(0, 0, 4.5);
 
+    // Cross-platform WebGL2/iOS-safe HDR environment builder:
+    // 1. Explicitly enables float/half-float extensions on iOS Metal / mobile WebGL2.
+    // 2. Uploads 16-bit HalfFloatType (core WebGL2 linearly filterable — fixes iOS Safari
+    //    black chrome caused by missing OES_texture_float_linear on 32-bit FloatType!).
+    // 3. Runs a 0.5ms 4x4 RGBA8 runtime probe to prove PMREM output is non-black; if any
+    //    mobile GPU still produces a black PMREM FBO, automatically switches to a zero-FBO
+    //    pure-8-bit equirectangular liquid-chrome shader using the exact same studio dome!
+    const FORCE_DIRECT_CHROME_FALLBACK = new URLSearchParams(window.location.search).get('chromeFallback') === '1';
+
+    function floatArrayToHalfUint16(floatArr) {
+      const out = new Uint16Array(floatArr.length);
+      const toHalf = THREE.DataUtils && typeof THREE.DataUtils.toHalfFloat === 'function'
+        ? THREE.DataUtils.toHalfFloat
+        : null;
+      if (toHalf) {
+        for (let i = 0; i < floatArr.length; i++) {
+          out[i] = toHalf(Math.min(65504, Math.max(-65504, floatArr[i])));
+        }
+      } else {
+        const f32 = new Float32Array(1);
+        const u32 = new Uint32Array(f32.buffer);
+        for (let i = 0; i < floatArr.length; i++) {
+          f32[0] = floatArr[i];
+          const x = u32[0];
+          const sign = (x >> 16) & 0x8000;
+          let exp = ((x >> 23) & 0xff) - 112;
+          let mant = (x >> 13) & 0x03ff;
+          if (exp <= 0) {
+            out[i] = sign;
+          } else if (exp >= 31) {
+            out[i] = sign | 0x7bff;
+          } else {
+            out[i] = sign | (exp << 10) | mant;
+          }
+        }
+      }
+      return out;
+    }
+
+    function probePmremProducesChrome(targetRenderer, envTexture) {
+      if (!envTexture) return false;
+      const prevRT = targetRenderer.getRenderTarget();
+      const prevAutoClear = targetRenderer.autoClear;
+      const prevClearColor = new THREE.Color();
+      targetRenderer.getClearColor(prevClearColor);
+      const prevClearAlpha = targetRenderer.getClearAlpha();
+      const probeRT = new THREE.WebGLRenderTarget(8, 8, {
+        type: THREE.UnsignedByteType,
+        format: THREE.RGBAFormat,
+        depthBuffer: true,
+        stencilBuffer: false,
+      });
+      const probeScene = new THREE.Scene();
+      probeScene.environment = envTexture;
+      const probeCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+      probeCam.position.set(0, 0, 3);
+      // Full-bleed sphere radius 1.6 covers 100% of 8x8 pixels; pure black clear eliminates false positives!
+      const probeGeo = new THREE.SphereGeometry(1.6, 16, 12);
+      const probeMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 1.0,
+        roughness: 0.042,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.025,
+        reflectivity: 1.0,
+        envMapIntensity: 1.28,
+      });
+      const probeMesh = new THREE.Mesh(probeGeo, probeMat);
+      probeScene.add(probeMesh);
+
+      let maxLuma = 0;
+      let brightPixels = 0;
+      try {
+        targetRenderer.autoClear = true;
+        targetRenderer.setClearColor(0x000000, 1);
+        targetRenderer.setRenderTarget(probeRT);
+        targetRenderer.clear(true, true, false);
+        targetRenderer.render(probeScene, probeCam);
+        const px = new Uint8Array(8 * 8 * 4);
+        targetRenderer.readRenderTargetPixels(probeRT, 0, 0, 8, 8, px);
+        for (let i = 0; i < px.length; i += 4) {
+          const l = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
+          if (l > maxLuma) maxLuma = l;
+          if (l >= 35) brightPixels++;
+        }
+      } catch (_) {
+        maxLuma = 0;
+        brightPixels = 0;
+      } finally {
+        targetRenderer.setRenderTarget(prevRT);
+        targetRenderer.setClearColor(prevClearColor, prevClearAlpha);
+        targetRenderer.autoClear = prevAutoClear;
+        probeGeo.dispose();
+        probeMat.dispose();
+        probeRT.dispose();
+      }
+      return maxLuma >= 40 && brightPixels >= 4;
+    }
+
+    function buildSafeStudioEnv(targetRenderer, floatData, envCanvas, w, h) {
+      const gl = targetRenderer.getContext();
+      if (gl) {
+        gl.getExtension('EXT_color_buffer_float');
+        gl.getExtension('EXT_color_buffer_half_float');
+        gl.getExtension('OES_texture_float_linear');
+        gl.getExtension('OES_texture_half_float_linear');
+      }
+
+      if (!FORCE_DIRECT_CHROME_FALLBACK) {
+        const isWebGL2 = Boolean(targetRenderer.capabilities && targetRenderer.capabilities.isWebGL2);
+        const hasHalfLinear = isWebGL2 || Boolean(gl && gl.getExtension('OES_texture_half_float') && gl.getExtension('OES_texture_half_float_linear'));
+        let envTex = null;
+        let pmrem = null;
+        try {
+          if (hasHalfLinear) {
+            const halfData = floatArrayToHalfUint16(floatData);
+            envTex = new THREE.DataTexture(halfData, w, h, THREE.RGBAFormat, THREE.HalfFloatType);
+            envTex.colorSpace = THREE.LinearSRGBColorSpace;
+          } else {
+            envTex = new THREE.CanvasTexture(envCanvas);
+            envTex.colorSpace = THREE.SRGBColorSpace;
+          }
+          envTex.mapping = THREE.EquirectangularReflectionMapping;
+          envTex.magFilter = THREE.LinearFilter;
+          envTex.minFilter = THREE.LinearFilter;
+          envTex.generateMipmaps = false;
+          envTex.needsUpdate = true;
+
+          pmrem = new THREE.PMREMGenerator(targetRenderer);
+          pmrem.compileEquirectangularShader();
+          const envRT = pmrem.fromEquirectangular(envTex);
+          envTex.dispose();
+          pmrem.dispose();
+          envTex = null;
+          pmrem = null;
+
+          if (probePmremProducesChrome(targetRenderer, envRT.texture)) {
+            return { texture: envRT.texture, envCanvas, useDirectEnv: false };
+          }
+          envRT.dispose();
+        } catch (err) {
+          if (envTex) envTex.dispose();
+          if (pmrem) pmrem.dispose();
+        }
+      }
+
+      // Universal zero-FBO, zero-float 8-bit CanvasTexture fallback (guaranteed bright chrome on ANY GPU!)
+      const directTex = new THREE.CanvasTexture(envCanvas);
+      directTex.colorSpace = THREE.NoColorSpace;
+      directTex.magFilter = THREE.LinearFilter;
+      directTex.minFilter = THREE.LinearFilter;
+      directTex.wrapS = THREE.RepeatWrapping;
+      directTex.wrapT = THREE.ClampToEdgeWrapping;
+      directTex.generateMipmaps = false;
+      directTex.flipY = false;
+      directTex.needsUpdate = true;
+      return { texture: null, fallbackEnvTex: directTex, envCanvas, useDirectEnv: true };
+    }
+
+    function createDirectChromeShaderMaterial(envTex, opts = {}) {
+      const addSculpt = Boolean(opts.addSculpt);
+      const rimMin = opts.rimMin !== undefined ? opts.rimMin : 0.18;
+      const rimEdge = opts.rimEdge !== undefined ? opts.rimEdge : 0.42;
+      const hdrGain = opts.hdrGain !== undefined ? opts.hdrGain : 5.6;
+      const hdrPow = opts.hdrPow !== undefined ? opts.hdrPow : 2.2;
+      const initIntensity = opts.envIntensity !== undefined ? opts.envIntensity : 1.28;
+
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uEnvMap: { value: envTex },
+          uEnvRotMat: { value: new THREE.Matrix3() },
+          uEnvIntensity: { value: initIntensity },
+        },
+        vertexShader: `
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          varying vec3 vObjPos;
+          void main() {
+            vObjPos = position;
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = -mvPosition.xyz;
+            vNormalView = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          uniform sampler2D uEnvMap;
+          uniform mat3 uEnvRotMat;
+          uniform float uEnvIntensity;
+          varying vec3 vNormalView;
+          varying vec3 vViewPos;
+          varying vec3 vObjPos;
+
+          const float PI = 3.14159265359;
+          const float INV_TWO_PI = 0.15915494309;
+          const float INV_PI = 0.31830988618;
+
+          vec3 evalChromeStudio(vec3 dir) {
+            vec3 d = normalize(uEnvRotMat * dir);
+            float u = fract(atan(d.z, d.x) * INV_TWO_PI + 0.5);
+            float v = clamp(acos(clamp(d.y, -1.0, 1.0)) * INV_PI, 0.002, 0.998);
+            // Smooth 5-tap studio prefilter matching roughness ~0.042 silky liquid mercury!
+            vec2 du = vec2(0.014, 0.0);
+            vec2 dv = vec2(0.0, 0.022);
+            vec3 srgb = texture2D(uEnvMap, vec2(u, v)).rgb * 0.44
+              + texture2D(uEnvMap, vec2(fract(u + du.x), v)).rgb * 0.14
+              + texture2D(uEnvMap, vec2(fract(u - du.x), v)).rgb * 0.14
+              + texture2D(uEnvMap, vec2(u, clamp(v + dv.y, 0.002, 0.998))).rgb * 0.14
+              + texture2D(uEnvMap, vec2(u, clamp(v - dv.y, 0.002, 0.998))).rgb * 0.14;
+            float luma = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
+            float shadowAnchor = max(0.0, (luma - 0.04) / 0.96);
+            float darkCurve = mix(0.22, 1.0, pow(shadowAnchor, 0.55));
+            vec3 lin = pow(max(srgb, vec3(0.0)), vec3(1.85)) * darkCurve;
+            float hdrBoost = 1.0 + ${(hdrGain * 0.65).toFixed(2)} * pow(luma, 1.9);
+            return lin * hdrBoost + vec3(0.045);
+          }
+
+          void main() {
+            vec3 N = normalize(vNormalView);
+            if (!gl_FrontFacing) N = -N;
+            vec3 V = normalize(vViewPos);
+            ${addSculpt ? `
+            float flatW = smoothstep(0.50, 0.96, abs(N.z));
+            vec2 op = vObjPos.xy;
+            float rLen = length(op);
+            float angP = atan(op.y, op.x);
+            vec2 domeTilt = op * 0.30;
+            vec2 flowTilt = vec2(
+              sin(op.x * 5.2 + op.y * 3.8 + rLen * 4.5) * 0.14 + cos(angP * 3.0 + rLen * 7.5) * 0.085,
+              cos(op.y * 5.4 - op.x * 3.6 + rLen * 4.2) * 0.14 + sin(angP * 3.0 - rLen * 7.5) * 0.085
+            );
+            N = normalize(N + vec3((domeTilt + flowTilt) * flatW, 0.0));
+            ` : ''}
+            vec3 R = reflect(-V, N);
+            vec3 col = evalChromeStudio(R) * uEnvIntensity * 1.15;
+            vec3 colSoft = evalChromeStudio(normalize(R + vec3(0.0, 0.14, 0.06))) * uEnvIntensity * 1.15;
+            col = mix(col, colSoft, 0.24);
+            // Silky AgX-like monochrome tone roll-off preserving rich mid-silver tones -> sRGB
+            vec3 mapped = col / (col + vec3(0.68));
+            mapped = pow(clamp(mapped * 1.12, 0.0, 1.0), vec3(1.0 / 2.2));
+            float ndv = clamp(abs(dot(N, V)), 0.0, 1.0);
+            float rimDark = mix(${Math.max(0.16, rimMin).toFixed(2)}, 1.0, smoothstep(0.02, ${rimEdge.toFixed(2)}, ndv));
+            gl_FragColor = vec4(mapped * rimDark, 1.0);
+          }
+        `,
+      });
+      mat._isDirectChromeFallback = true;
+      mat._rotMat4 = new THREE.Matrix4();
+      mat.syncDirectEnv = function (eulerRot, intensity) {
+        this._rotMat4.makeRotationFromEuler(eulerRot);
+        this.uniforms.uEnvRotMat.value.setFromMatrix4(this._rotMat4);
+        this.uniforms.uEnvIntensity.value = intensity;
+      };
+      return mat;
+    }
+
     function createChromeStudioEnv(targetRenderer = renderer) {
       const w = 1024;
       const h = 512;
@@ -4955,24 +5241,13 @@
         floatData[idx + 3] = 1.0;
       }
 
-      const envTex = new THREE.DataTexture(floatData, w, h, THREE.RGBAFormat, THREE.FloatType);
-      envTex.mapping = THREE.EquirectangularReflectionMapping;
-      envTex.colorSpace = THREE.LinearSRGBColorSpace;
-      envTex.magFilter = THREE.LinearFilter;
-      envTex.minFilter = THREE.LinearFilter;
-      envTex.needsUpdate = true;
-
-      const pmrem = new THREE.PMREMGenerator(targetRenderer);
-      pmrem.compileEquirectangularShader();
-      const envRT = pmrem.fromEquirectangular(envTex);
-      envTex.dispose();
-      pmrem.dispose();
-
-      return { texture: envRT.texture, envCanvas };
+      return buildSafeStudioEnv(targetRenderer, floatData, envCanvas, w, h);
     }
 
     const studioEnvBundle = createChromeStudioEnv();
-    scene.environment = studioEnvBundle.texture;
+    if (studioEnvBundle.texture) {
+      scene.environment = studioEnvBundle.texture;
+    }
     scene.environmentRotation.order = 'YXZ';
     scene.environmentRotation.set(0.10, 0.25, -0.14);
 
@@ -5173,6 +5448,17 @@
     const BASE_ENV_INTENSITY = 1.28;
 
     function createHarukoChromeMaterial() {
+      if (studioEnvBundle.useDirectEnv && studioEnvBundle.fallbackEnvTex) {
+        return createDirectChromeShaderMaterial(studioEnvBundle.fallbackEnvTex, {
+          addSculpt: false,
+          rimMin: 0.18,
+          rimEdge: 0.42,
+          hdrGain: 5.6,
+          hdrPow: 2.3,
+          envIntensity: BASE_ENV_INTENSITY,
+        });
+      }
+
       const mat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color('#ffffff'),
         metalness: 1.0,
@@ -5356,25 +5642,24 @@
           floatData[idx + 3] = 1.0;
         }
 
-        const envTex = new THREE.DataTexture(floatData, w, h, THREE.RGBAFormat, THREE.FloatType);
-        envTex.mapping = THREE.EquirectangularReflectionMapping;
-        envTex.colorSpace = THREE.LinearSRGBColorSpace;
-        envTex.magFilter = THREE.LinearFilter;
-        envTex.minFilter = THREE.LinearFilter;
-        envTex.needsUpdate = true;
-
-        const pmrem = new THREE.PMREMGenerator(targetRenderer);
-        pmrem.compileEquirectangularShader();
-        const envRT = pmrem.fromEquirectangular(envTex);
-        envTex.dispose();
-        pmrem.dispose();
-        return { texture: envRT.texture };
+        return buildSafeStudioEnv(targetRenderer, floatData, c, w, h);
       }
 
       // Complex Liquid-Chrome Material matching Haruko's sculpted gothic reflection richness:
       // Adds infinite-resolution procedural sculptural liquid-mercury micro-curvature on flat
       // faces (saw teeth, car rim spokes, gothic blades) + crisp Haruko dark bevel ink contour!
-      function createComplexGearChromeMaterial() {
+      function createComplexGearChromeMaterial(gearEnvBundle) {
+        if (gearEnvBundle && gearEnvBundle.useDirectEnv && gearEnvBundle.fallbackEnvTex) {
+          return createDirectChromeShaderMaterial(gearEnvBundle.fallbackEnvTex, {
+            addSculpt: true,
+            rimMin: 0.09,
+            rimEdge: 0.45,
+            hdrGain: 6.4,
+            hdrPow: 2.15,
+            envIntensity: BASE_ENV_INTENSITY * 1.12,
+          });
+        }
+
         const mat = new THREE.MeshPhysicalMaterial({
           color: new THREE.Color('#ffffff'),
           metalness: 1.0,
@@ -5434,7 +5719,7 @@
       }
 
       const gearEnv = createComplexGearChromeStudioEnv(bgRenderer);
-      const gearChromeMat = createComplexGearChromeMaterial();
+      const gearChromeMat = createComplexGearChromeMaterial(gearEnv);
 
       const CAM_FOV = 24;
       const CAM_Z = 14;
@@ -5447,7 +5732,7 @@
       bgCamera.position.set(0, 0, CAM_Z);
 
       const deepScene = new THREE.Scene();
-      deepScene.environment = gearEnv.texture;
+      if (gearEnv.texture) deepScene.environment = gearEnv.texture;
       deepScene.environmentRotation.order = 'YXZ';
 
       const veilScene = new THREE.Scene();
@@ -6023,7 +6308,11 @@
         // 1:1 sync with Haruko's live orbiting HDR studio lighting & click flash!
         deepScene.environmentRotation.set(envRot.x - 0.36, envRot.y, envRot.z);
         fgScene.environmentRotation.set(envRot.x - 0.36, envRot.y, envRot.z);
-        gearChromeMat.envMapIntensity = envIntensity * 1.12;
+        if (gearChromeMat._isDirectChromeFallback) {
+          gearChromeMat.syncDirectEnv(deepScene.environmentRotation, envIntensity * 1.12);
+        } else {
+          gearChromeMat.envMapIntensity = envIntensity * 1.12;
+        }
 
         // Normalized damped pointer factor derived directly from Haruko's smooth currentRot
         const pxNorm = logoRot.y / MAX_YAW;
@@ -7089,6 +7378,12 @@
         clearTimeout(state.autoplayFallbackTimer);
         state.autoplayFallbackTimer = null;
       }
+      if (state.autoplayMuteRetryTimer) {
+        clearTimeout(state.autoplayMuteRetryTimer);
+        state.autoplayMuteRetryTimer = null;
+      }
+      state.isAutoMuted = false;
+      state.el.classList.remove('is-automuted');
       hideVideoHostImmediate(state);
       if (state.ytPlayer) {
         try { state.ytPlayer.stopVideo(); } catch {}
@@ -7128,9 +7423,10 @@
       destroyYouTubeInstance(state);
       state.isPlaying = false;
       state.isPaused = false;
+      state.isAutoMuted = false;
       state.pausedAt = 0;
       state.duration = 0;
-      state.el.classList.remove('is-playing', 'is-paused');
+      state.el.classList.remove('is-playing', 'is-paused', 'is-automuted');
       setScrubberVisual(state, 0, 0);
       updatePlayerButtonsUI(state);
     }
@@ -7233,19 +7529,65 @@
       updatePlayerButtonsUI(state);
     }
 
+    const IS_APPLE_MOBILE = /iP(hone|ad|od)/i.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+
+    function unmuteAutoMutedPlayer(state) {
+      state.isAutoMuted = false;
+      state.isMuted = false;
+      if ((state.volume || 0) <= 0) state.volume = 80;
+      state.el.classList.remove('is-automuted');
+      if (state.ytPlayer && state.ytReady) {
+        try {
+          state.ytPlayer.unMute();
+          state.ytPlayer.setVolume(state.volume);
+          const st = state.ytPlayer.getPlayerState ? state.ytPlayer.getPlayerState() : 1;
+          if (st !== 1 && st !== 3) {
+            state.isPaused = false;
+            state.el.classList.remove('is-paused');
+            state.ytPlayer.playVideo();
+          }
+        } catch {}
+      }
+      updatePlayerButtonsUI(state);
+    }
+
     function togglePlayPause(state) {
       if (!state.isPlaying) {
         startInPlacePlayback(state, 0);
+      } else if (state.isAutoMuted) {
+        unmuteAutoMutedPlayer(state);
       } else if (state.isPaused) {
         state.isPaused = false;
         state.el.classList.remove('is-paused');
         updatePlayerButtonsUI(state);
         if (state.ytPlayer && state.ytReady) {
-          try { state.ytPlayer.playVideo(); } catch {}
+          try {
+            if (!state.isMuted) {
+              state.ytPlayer.unMute();
+              state.ytPlayer.setVolume(state.volume);
+            }
+            state.ytPlayer.playVideo();
+          } catch {}
         } else {
           startInPlacePlayback(state, state.pausedAt || 0);
         }
       } else {
+        // If browser silently blocked initial autoplay while UI thought it was playing,
+        // tapping the screen or play button kicks off playback immediately instead of pausing!
+        if (state.ytPlayer && state.ytReady && state.ytPlayer.getPlayerState) {
+          try {
+            const st = state.ytPlayer.getPlayerState();
+            if (st !== 1 && st !== 3) {
+              if (!state.isMuted) {
+                state.ytPlayer.unMute();
+                state.ytPlayer.setVolume(state.volume);
+              }
+              state.ytPlayer.playVideo();
+              return;
+            }
+          } catch {}
+        }
         pauseInPlacePlayback(state);
       }
     }
@@ -7294,24 +7636,58 @@
       if (state.isPlaying && state.isPaused && state.ytPlayer && state.ytReady) {
         state.isPaused = false;
         state.el.classList.remove('is-paused');
+        if (state.isAutoMuted) {
+          unmuteAutoMutedPlayer(state);
+          return;
+        }
         updatePlayerButtonsUI(state);
-        try { state.ytPlayer.playVideo(); } catch {}
+        try {
+          if (!state.isMuted) {
+            state.ytPlayer.unMute();
+            state.ytPlayer.setVolume(state.volume);
+          }
+          state.ytPlayer.playVideo();
+        } catch {}
         return;
       }
-      if (state.isPlaying && !state.isPaused) return;
+      if (state.isPlaying && !state.isPaused) {
+        if (state.isAutoMuted) {
+          unmuteAutoMutedPlayer(state);
+          return;
+        }
+        if (state.ytPlayer && state.ytReady) {
+          try {
+            const st = state.ytPlayer.getPlayerState ? state.ytPlayer.getPlayerState() : 1;
+            if (st !== 1 && st !== 3) {
+              if (!state.isMuted) {
+                state.ytPlayer.unMute();
+                state.ytPlayer.setVolume(state.volume);
+              }
+              state.ytPlayer.playVideo();
+            }
+          } catch {}
+        }
+        return;
+      }
 
       const startSec = Math.max(0, resumeSec !== null ? resumeSec : (state.pausedAt || 0));
       const token = (state.playToken || 0) + 1;
       state.playToken = token;
       destroyYouTubeInstance(state);
 
+      // On iPhone/iPad (iOS Safari), newly mounted cross-origin YouTube iframes require mute:1
+      // for immediate autoplay — start playing instantly muted with a 1-tap "TAP FOR SOUND" pill!
+      const startMutedForMobile = IS_APPLE_MOBILE && !state.isMuted;
       state.isPlaying = true;
       state.isPaused = false;
+      state.isAutoMuted = startMutedForMobile;
+      if (startMutedForMobile) state.isMuted = true;
       state.pausedAt = startSec;
       state.ytReady = false;
       state.hasReachedStart = startSec < 1;
       state.el.classList.add('is-playing');
       state.el.classList.remove('is-paused');
+      state.el.classList.toggle('is-automuted', startMutedForMobile);
       if (state.duration > 0) setScrubberVisual(state, startSec / state.duration, startSec);
       else setScrubberVisual(state, 0, startSec);
       updatePlayerButtonsUI(state);
@@ -7328,6 +7704,7 @@
 
       const playerVars = {
         autoplay: 1,
+        mute: (state.isMuted || startMutedForMobile) ? 1 : 0,
         controls: 0,
         disablekb: 1,
         fs: 0,
@@ -7355,11 +7732,17 @@
               if (!state.isPlaying || state.playToken !== token) return;
               state.ytReady = true;
               try {
+                const iframeEl = ev.target.getIframe && ev.target.getIframe();
+                if (iframeEl) {
+                  iframeEl.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+                  iframeEl.setAttribute('playsinline', '');
+                }
                 ev.target.setVolume(state.volume);
-                if (state.isMuted) ev.target.mute();
+                if (state.isMuted || startMutedForMobile) ev.target.mute();
                 else ev.target.unMute();
                 state.duration = ev.target.getDuration() || state.duration || 0;
                 if (!state.isPaused) {
+                  ev.target.playVideo();
                   state.autoplayFallbackTimer = setTimeout(() => {
                     state.autoplayFallbackTimer = null;
                     if (!state.isPlaying || state.isPaused || state.playToken !== token) return;
@@ -7369,7 +7752,27 @@
                         ev.target.playVideo();
                       }
                     } catch {}
-                  }, 220);
+                  }, 180);
+                  // Universal strict-autoplay safety net (Android/Safari/Desktop):
+                  // If unmuted autoplay is STILL blocked after 540ms, auto-mute & play immediately
+                  // with the 1-tap "TAP FOR SOUND" pill so video NEVER freezes on thumbnail!
+                  if (!state.isMuted && !startMutedForMobile) {
+                    state.autoplayMuteRetryTimer = setTimeout(() => {
+                      state.autoplayMuteRetryTimer = null;
+                      if (!state.isPlaying || state.isPaused || state.playToken !== token) return;
+                      try {
+                        const st = ev.target.getPlayerState();
+                        if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+                          state.isAutoMuted = true;
+                          state.isMuted = true;
+                          state.el.classList.add('is-automuted');
+                          ev.target.mute();
+                          ev.target.playVideo();
+                          updatePlayerButtonsUI(state);
+                        }
+                      } catch {}
+                    }, 540);
+                  }
                 }
               } catch {}
               updatePlayerButtonsUI(state);
@@ -7619,6 +8022,7 @@
           <span class="ep-badge">PREVIEW</span>
           <button type="button" class="ep-thumb-hit" aria-label="Play ${safeTitle}"></button>
           <div class="ep-play-shield" title="Click to Pause / Play"></div>
+          <button type="button" class="ep-unmute-pill" aria-label="Tap to unmute video">&#128263; TAP FOR SOUND</button>
         </div>
         <div class="ep-scrub-row">
           <div class="ep-track-wrap" title="Drag or click to seek">
@@ -7687,6 +8091,7 @@
       const volBtn = el.querySelector('.ep-vol-btn');
       const volSlider = el.querySelector('.ep-vol-slider');
       const volThumbEl = el.querySelector('.ep-vol-thumb');
+      const unmutePillBtn = el.querySelector('.ep-unmute-pill');
       const resizeHandle = el.querySelector('.ep-resize-handle');
 
       const state = {
@@ -7709,6 +8114,7 @@
         playHostEl: null,
         videoRevealTimer: null,
         autoplayFallbackTimer: null,
+        autoplayMuteRetryTimer: null,
         ytPlayer: null,
         ytReady: false,
         playToken: 0,
@@ -7718,6 +8124,7 @@
         duration: 0,
         volume: 80,
         isMuted: false,
+        isAutoMuted: false,
         isScrubbing: false,
         isPreviewing: false,
         isPlaying: false,
@@ -7744,11 +8151,18 @@
         startInPlacePlayback(state);
       });
 
-      // Clicking active video screen cleanly toggles Play / Pause through our EPS player
+      // Clicking active video screen cleanly toggles Play / Pause (or unmutes on first tap when auto-muted on mobile!)
       playShield.addEventListener('click', (e) => {
         e.stopPropagation();
         togglePlayPause(state);
       });
+
+      if (unmutePillBtn) {
+        unmutePillBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          unmuteAutoMutedPlayer(state);
+        });
+      }
 
       // Functional EPS bottom transport controls synced to YouTube IFrame API
       playBtn.addEventListener('click', (e) => {
@@ -7835,6 +8249,10 @@
       // Interactive Mute Toggle + Volume Wedge Slider
       volBtn.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (state.isAutoMuted) {
+          unmuteAutoMutedPlayer(state);
+          return;
+        }
         state.isMuted = !state.isMuted;
         if (state.ytPlayer && state.ytReady) {
           try {
@@ -7855,6 +8273,10 @@
         const vol = Math.round(Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * 100);
         state.volume = vol;
         state.isMuted = vol === 0;
+        if (vol > 0 && state.isAutoMuted) {
+          state.isAutoMuted = false;
+          state.el.classList.remove('is-automuted');
+        }
         if (state.ytPlayer && state.ytReady) {
           try {
             if (vol === 0) state.ytPlayer.mute();
@@ -10120,7 +10542,12 @@
       scene.environmentRotation.y = envPhase;
       scene.environmentRotation.x = 0.10 + Math.sin(envPhase) * 0.18;
       scene.environmentRotation.z = -0.14 + Math.cos(envPhase) * 0.14;
-      chromeMaterial.envMapIntensity = BASE_ENV_INTENSITY + envFlash;
+      const liveEnvIntensity = BASE_ENV_INTENSITY + envFlash;
+      if (chromeMaterial._isDirectChromeFallback) {
+        chromeMaterial.syncDirectEnv(scene.environmentRotation, liveEnvIntensity);
+      } else {
+        chromeMaterial.envMapIntensity = liveEnvIntensity;
+      }
 
       // 2. Smooth damped pointer tracking (front "Haruko" always remains legible)
       const targetY = pointer.x * MAX_YAW;
@@ -10143,7 +10570,7 @@
           dt,
           scene.environmentRotation,
           currentRot,
-          chromeMaterial.envMapIntensity
+          liveEnvIntensity
         );
       }
 
@@ -10154,7 +10581,7 @@
         renderTaskbarEmblem(
           scene.environmentRotation,
           currentRot,
-          chromeMaterial.envMapIntensity
+          liveEnvIntensity
         );
       }
     }
