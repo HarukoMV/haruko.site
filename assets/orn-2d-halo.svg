@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none">
+  <g fill="#141416" stroke="#141416" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M379.2,320.9 A216,216 0 0,1 687.1,608.0" fill="none" stroke-width="3.6"/>
+    <path d="M381.3,310.0 A224,224 0 0,1 697.8,605.2" fill="none" stroke-width="1.6"/>
+    <path d="M359.9,266.9 A272,272 0 0,1 742.4,623.5" fill="none" stroke-width="3.0"/>
+    <path d="M369.0,253.7 A279,279 0 0,1 754.9,613.5" fill="none" stroke-width="1.4" stroke-dasharray="10 6"/>
+    <path d="M608.0,687.1 A216,216 0 0,1 309.3,398.6" fill="none" stroke-width="3.6"/>
+    <path d="M605.2,697.8 A224,224 0 0,1 298.7,401.8" fill="none" stroke-width="1.6"/>
+    <path d="M623.5,742.4 A272,272 0 0,1 253.5,385.0" fill="none" stroke-width="3.0"/>
+    <path d="M613.5,754.9 A279,279 0 0,1 241.3,395.5" fill="none" stroke-width="1.4" stroke-dasharray="10 6"/>
+    <g transform="rotate(-24 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(-6 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(12 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(30 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(48 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(66 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(84 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(102 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(160 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(178 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(196 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(214 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(232 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(250 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(268 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <g transform="rotate(286 500 500)">
+      <!-- Pointed cathedral window arch inside ring -->
+      <path d="M474,284 C478,248 486,232 500,228 C514,232 522,248 526,284" fill="none" stroke-width="2.4"/>
+      <path d="M479,282 C483,254 490,239 500,235 C510,239 517,254 521,282" fill="none" stroke-width="1.3"/>
+      <!-- Tiny pointed drop cusp inside arch -->
+      <polygon points="500,256 503.5,246 500,240 496.5,246" stroke="none"/>
+      <!-- Outer gothic fleur-de-lis finial perched on outer ring -->
+      <path d="M500,196 C495,208 493,218 500,224 C507,218 505,208 500,196 Z" stroke="none"/>
+      <path d="M494,219 C483,215 480,206 487,204 C492,203 495,212 496,219 Z" stroke="none"/>
+      <path d="M506,219 C517,215 520,206 513,204 C508,203 505,212 504,219 Z" stroke="none"/>
+      <circle cx="500" cy="186" r="2.4" stroke="none"/>
+    </g>
+    <circle cx="673.4" cy="635.4" r="3.2" stroke="none"/>
+    <circle cx="661.2" cy="666.9" r="2.2" stroke="none"/>
+    <circle cx="650.5" cy="699.7" r="2.6" stroke="none"/>
+    <circle cx="323.5" cy="362.1" r="3.0" stroke="none"/>
+    <circle cx="333.3" cy="327.4" r="2.2" stroke="none"/>
+    <circle cx="365.8" cy="328.2" r="2.5" stroke="none"/>
+    <g transform="rotate(0 500 500)">
+      <line x1="500" y1="40" x2="500" y2="220" stroke-width="2.8"/>
+      <polygon points="500,18 504.5,44 500,56 495.5,44" stroke="none"/>
+      <polygon points="500,90 507,114 500,132 493,114" fill="#ffffff" stroke-width="2.2"/>
+      <path d="M500,192 C486,184 482,168 492,166 C496,174 498,182 500,192 Z" stroke="none"/>
+      <path d="M500,192 C514,184 518,168 508,166 C504,174 502,182 500,192 Z" stroke="none"/>
+      <circle cx="500" cy="70" r="3.4" fill="#ffffff" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(180 500 500)">
+      <line x1="500" y1="40" x2="500" y2="220" stroke-width="2.8"/>
+      <polygon points="500,18 504.5,44 500,56 495.5,44" stroke="none"/>
+      <polygon points="500,90 507,114 500,132 493,114" fill="#ffffff" stroke-width="2.2"/>
+      <path d="M500,192 C486,184 482,168 492,166 C496,174 498,182 500,192 Z" stroke="none"/>
+      <path d="M500,192 C514,184 518,168 508,166 C504,174 502,182 500,192 Z" stroke="none"/>
+      <circle cx="500" cy="70" r="3.4" fill="#ffffff" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(43 500 500)">
+      <line x1="500" y1="50" x2="500" y2="220" stroke-width="2.8"/>
+      <polygon points="500,28 504.5,54 500,66 495.5,54" stroke="none"/>
+      <polygon points="500,100 507,124 500,142 493,124" fill="#ffffff" stroke-width="2.2"/>
+      <path d="M500,192 C486,184 482,168 492,166 C496,174 498,182 500,192 Z" stroke="none"/>
+      <path d="M500,192 C514,184 518,168 508,166 C504,174 502,182 500,192 Z" stroke="none"/>
+      <circle cx="500" cy="80" r="3.4" fill="#ffffff" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(223 500 500)">
+      <line x1="500" y1="50" x2="500" y2="220" stroke-width="2.8"/>
+      <polygon points="500,28 504.5,54 500,66 495.5,54" stroke="none"/>
+      <polygon points="500,100 507,124 500,142 493,124" fill="#ffffff" stroke-width="2.2"/>
+      <path d="M500,192 C486,184 482,168 492,166 C496,174 498,182 500,192 Z" stroke="none"/>
+      <path d="M500,192 C514,184 518,168 508,166 C504,174 502,182 500,192 Z" stroke="none"/>
+      <circle cx="500" cy="80" r="3.4" fill="#ffffff" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(82 500 500)">
+      <polygon points="500,148 504.2,216 495.8,216" stroke="none"/>
+      <circle cx="500" cy="140" r="2.8" stroke="none"/>
+    </g>
+    <g transform="rotate(262 500 500)">
+      <polygon points="500,148 504.2,216 495.8,216" stroke="none"/>
+      <circle cx="500" cy="140" r="2.8" stroke="none"/>
+    </g>
+  </g>
+</svg>

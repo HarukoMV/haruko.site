@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none">
+  <g fill="#101012" stroke="#101012">
+    <g transform="rotate(0.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(45.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(90.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(135.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(180.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(225.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(270.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+    <g transform="rotate(315.0 500 500)">
+      <!-- Cross pommel near center -->
+      <path d="M498,426 L502,426 L502,412 L509,412 L509,408 L502,408 L502,401 L498,401 L498,408 L491,408 L491,412 L498,412 Z" stroke="none"/>
+      <!-- Fluted crown collar & tapered grip -->
+      <path d="M487,397 C492,391 508,391 513,397 L508,402 L492,402 Z" stroke="none"/>
+      <path d="M494,394 L506,394 L504,344 L496,344 Z" stroke="none"/>
+      <line x1="500" y1="392" x2="500" y2="346" stroke="#ffffff" stroke-width="1.6"/>
+      <!-- Ornate gothic crossguard with curled quillons & trefoil tips -->
+      <path d="M454,342 C464,334 476,336 488,337 L500,331 L512,337 C524,336 536,334 546,342 C540,348 532,349 526,344 L512,346 L500,352 L488,346 L474,344 C468,349 460,348 454,342 Z" stroke="none"/>
+      <circle cx="458" cy="336" r="3.4" stroke="none"/>
+      <circle cx="542" cy="336" r="3.4" stroke="none"/>
+      <circle cx="464" cy="348" r="2.6" stroke="none"/>
+      <circle cx="536" cy="348" r="2.6" stroke="none"/>
+      <circle cx="500" cy="341" r="4.2" fill="#ffffff" stroke-width="1.8"/>
+      <!-- Ornate ricasso & side parrying lugs -->
+      <path d="M494,332 L506,332 L504,284 L513,274 L504,268 L500,256 L496,268 L487,274 L496,284 Z" stroke="none"/>
+      <circle cx="500" cy="306" r="2.6" fill="#ffffff" stroke="none"/>
+      <!-- Razor-long needle-sharp tapered gothic rapier blade -->
+      <path d="M500,28 L506.2,262 L500,272 L493.8,262 Z" stroke="none"/>
+      <!-- Crisp bright central fuller ridge -->
+      <path d="M500,72 L501.6,256 L500,262 L498.4,256 Z" fill="#ffffff" stroke="none" opacity="0.88"/>
+    </g>
+  </g>
+</svg>
